@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Valentine's Special - Create Your Magic Moment ❤️</title>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <style>
         * {
             margin: 0;
@@ -135,10 +135,10 @@
         }
 
         .btn {
-            padding: 15px 40px;
+            padding: 15px 60px;
             border: none;
             border-radius: 50px;
-            font-size: 1.1em;
+            font-size: 1.2em;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
@@ -146,23 +146,15 @@
             letter-spacing: 1px;
         }
 
-        .btn-preview {
-            background: #6c757d;
-            color: white;
-        }
-
-        .btn-preview:hover {
-            background: #5a6268;
-            transform: scale(1.05);
-        }
-
-        .btn-pay {
+        .btn-generate {
             background: linear-gradient(135deg, #ff6b9d, #ff8fab);
             color: white;
             box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+            width: 100%;
+            max-width: 400px;
         }
 
-        .btn-pay:hover {
+        .btn-generate:hover {
             background: linear-gradient(135deg, #ff5a8d, #ff7a9b);
             transform: scale(1.05);
             box-shadow: 0 7px 20px rgba(255, 107, 157, 0.5);
@@ -171,21 +163,107 @@
         .btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            background: #ccc;
         }
 
-        .price-tag {
+        /* MODAL STYLES (New) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
             text-align: center;
-            color: white;
-            font-size: 1.8em;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.3s ease-out;
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+        }
+        
+        .qr-image {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            border: 2px solid #eee;
+            border-radius: 10px;
             margin: 20px 0;
-            font-weight: 700;
         }
 
-        .price-tag .rupee {
-            font-size: 2.5em;
-            color: #ffe0e6;
+        .modal-title {
+            color: #c06c84;
+            font-size: 1.5em;
+            margin-bottom: 10px;
         }
 
+        .modal-text {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .btn-donate {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-skip {
+            background: transparent;
+            color: #888;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        
+        .btn-skip:hover {
+            border-color: #aaa;
+            color: #555;
+        }
+
+        /* Result Section */
         .result-section {
             background: white;
             border-radius: 20px;
@@ -266,10 +344,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .action-buttons {
-                flex-direction: column;
-            }
-
             .btn {
                 width: 100%;
             }
@@ -280,7 +354,7 @@
     <div class="container">
         <header>
             <h1>💖 Valentine's Special 💖</h1>
-            <p>Create a magical interactive experience for your loved one!</p>
+            <p>Create a magical interactive experience for your loved one (Free!)</p>
         </header>
 
         <div class="input-section">
@@ -328,19 +402,14 @@
             </div>
         </div>
 
-        <div class="price-tag">
-            Only <span class="rupee">₹2</span> to create your magic!
-        </div>
-
         <div class="action-buttons">
-            <button class="btn btn-preview" id="previewBtn" disabled>👀 Preview</button>
-            <button class="btn btn-pay" id="payBtn" disabled>💳 Pay ₹2 & Generate</button>
+            <button class="btn btn-generate" id="generateBtn" disabled>✨ Generate Link</button>
         </div>
 
         <div class="error-message" id="errorMessage"></div>
 
         <div class="result-section" id="resultSection">
-            <h3>🎉 Payment Successful! Your Link is Ready:</h3>
+            <h3>🎉 Success! Your Link is Ready:</h3>
             <div class="link-box" id="generatedLink"></div>
             <button class="copy-btn" id="copyBtn">📋 Copy Link</button>
             <p style="margin-top: 15px; color: #666;">
@@ -354,16 +423,31 @@
         </footer>
     </div>
 
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h3 class="modal-title">Support the Creator? 🥺</h3>
+            <p class="modal-text">This tool is completely <b>free</b> to use! <br>However, if you liked it, a small contribution of even Rs 2 keeps the server running and buys me a chai ☕.</p>
+            
+            <img src="pay.jpg" alt="Payment QR Code" class="qr-image">
+            
+            <div class="modal-buttons">
+                <button class="btn-donate" onclick="confirmDonation()">✅ I Sent a Gift (Generate Link)</button>
+                <button class="btn-skip" onclick="skipDonation()">Skip & Create Free</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let selectedTemplate = null;
         const partnerNameInput = document.getElementById('partnerName');
-        const previewBtn = document.getElementById('previewBtn');
-        const payBtn = document.getElementById('payBtn');
+        const generateBtn = document.getElementById('generateBtn');
         const templateCards = document.querySelectorAll('.template-card');
         const resultSection = document.getElementById('resultSection');
         const generatedLink = document.getElementById('generatedLink');
         const copyBtn = document.getElementById('copyBtn');
         const errorMessage = document.getElementById('errorMessage');
+        const paymentModal = document.getElementById('paymentModal');
 
         // Template selection
         templateCards.forEach(card => {
@@ -381,77 +465,49 @@
         function updateButtons() {
             const hasName = partnerNameInput.value.trim().length > 0;
             const hasTemplate = selectedTemplate !== null;
-            
-            previewBtn.disabled = !(hasName && hasTemplate);
-            payBtn.disabled = !(hasName && hasTemplate);
+            generateBtn.disabled = !(hasName && hasTemplate);
         }
 
-        // Preview button
-        previewBtn.addEventListener('click', function() {
-            if (!selectedTemplate) {
-                showError('Please select a template first!');
-                return;
-            }
-
-            // Use "PIGEON" for preview
-            const pigeonBase64 = btoa('JON DOE');
-            const previewUrl = `${selectedTemplate}?data=${pigeonBase64}`;
-            window.open(previewUrl, '_blank');
-        });
-
-        // Pay button
-        payBtn.addEventListener('click', function() {
+        // Generate button Click -> SHOW MODAL
+        generateBtn.addEventListener('click', function() {
             const partnerName = partnerNameInput.value.trim();
-
             if (!partnerName) {
                 showError('Please enter your partner\'s name!');
                 return;
             }
-
             if (!selectedTemplate) {
                 showError('Please select a template!');
                 return;
             }
 
-            // God Mode for testing
-            if (partnerName.toUpperCase() === 'ADMIN') {
-                generateFinalLink(partnerName);
-                return;
-            }
-
-            // Razorpay Integration
-            const options = {
-                key: 'YOUR_RAZORPAY_KEY_ID', // Replace with your Razorpay Key ID
-                amount: 200, // Amount in paise (₹2 = 200 paise)
-                currency: 'INR',
-                name: 'Valentine\'s Special',
-                description: 'Interactive Valentine Experience',
-                image: 'https://cdn-icons-png.flaticon.com/512/2107/2107845.png',
-                handler: function(response) {
-                    // Payment successful
-                    generateFinalLink(partnerName);
-                },
-                prefill: {
-                    name: '',
-                    email: '',
-                    contact: ''
-                },
-                theme: {
-                    color: '#ff6b9d'
-                },
-                modal: {
-                    ondismiss: function() {
-                        showError('Payment cancelled. Please try again!');
-                    }
-                }
-            };
-
-            const razorpay = new Razorpay(options);
-            razorpay.open();
+            // Show the payment modal
+            paymentModal.style.display = 'flex';
         });
 
-        function generateFinalLink(name) {
+        // Modal Functions
+        function closeModal() {
+            paymentModal.style.display = 'none';
+        }
+
+        function confirmDonation() {
+            closeModal();
+            // Proceed to generate
+            generateFinalLink();
+            // Optional: You could show a "Thank you" alert here
+             alert("Thank you so much for your support! ❤️");
+        }
+
+        function skipDonation() {
+            closeModal();
+            // Proceed to generate anyway
+            generateFinalLink();
+        }
+
+        function generateFinalLink() {
+            const name = partnerNameInput.value.trim();
             const nameBase64 = btoa(name);
+            
+            // NOTE: We always add &verified=1 so the template renders without watermark
             const finalUrl = `${window.location.origin}${window.location.pathname.replace('index.html', '')}${selectedTemplate}?data=${nameBase64}&verified=1`;
             
             generatedLink.textContent = finalUrl;
@@ -489,3 +545,5 @@
     </script>
 </body>
 </html>
+
+```
