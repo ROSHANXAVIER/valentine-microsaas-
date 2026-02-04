@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Special - Create Your Magic Moment ❤️</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .input-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .input-section h2 {
+            color: #c06c84;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffc0cb;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .template-card.selected {
+            border-color: #ff6b9d;
+            background: #fff5f7;
+        }
+
+        .template-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .template-title {
+            font-size: 1.3em;
+            color: #c06c84;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .template-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-preview {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-preview:hover {
+            background: #5a6268;
+            transform: scale(1.05);
+        }
+
+        .btn-pay {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-pay:hover {
+            background: linear-gradient(135deg, #ff5a8d, #ff7a9b);
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .price-tag {
+            text-align: center;
+            color: white;
+            font-size: 1.8em;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        .price-tag .rupee {
+            font-size: 2.5em;
+            color: #ffe0e6;
+        }
+
+        .result-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-section h3 {
+            color: #ff6b9d;
+            margin-bottom: 15px;
+        }
+
+        .link-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9em;
+            border: 2px dashed #ff6b9d;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💖 Valentine's Special 💖</h1>
+            <p>Create a magical interactive experience for your loved one!</p>
+        </header>
+
+        <div class="input-section">
+            <h2>Step 1: Enter Your Partner's Name</h2>
+            <div class="input-group">
+                <label for="partnerName">Partner's Name:</label>
+                <input type="text" id="partnerName" placeholder="e.g., Sarah, Michael, etc." maxlength="50">
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h2>Step 2: Choose Your Template</h2>
+            <div class="templates-grid">
+                <div class="template-card" data-template="proposal.html">
+                    <div class="template-icon">😍</div>
+                    <div class="template-title">Moving 'No' Button</div>
+                    <div class="template-description">
+                        A playful proposal where the "No" button runs away, leaving only "Yes" as the answer!
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="roast.html">
+                    <div class="template-icon">🤪</div>
+                    <div class="template-title">IQ Test Roast</div>
+                    <div class="template-description">
+                        A hilarious "Are you dumb?" test that playfully roasts your partner in the cutest way!
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="match.html">
+                    <div class="template-icon">💯</div>
+                    <div class="template-title">Love Calculator</div>
+                    <div class="template-description">
+                        A futuristic fingerprint scanner that always reveals you're a perfect 100% match!
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="contract.html">
+                    <div class="template-icon">📜</div>
+                    <div class="template-title">Relationship Contract</div>
+                    <div class="template-description">
+                        An official-looking love contract with legal-style terms and a stamp of approval!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-tag">
+            Only <span class="rupee">₹2</span> to create your magic!
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-preview" id="previewBtn" disabled>👀 Preview</button>
+            <button class="btn btn-pay" id="payBtn" disabled>💳 Pay ₹2 & Generate</button>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result-section" id="resultSection">
+            <h3>🎉 Payment Successful! Your Link is Ready:</h3>
+            <div class="link-box" id="generatedLink"></div>
+            <button class="copy-btn" id="copyBtn">📋 Copy Link</button>
+            <p style="margin-top: 15px; color: #666;">
+                Share this link with your partner and watch the magic happen! ✨
+            </p>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for Valentine's Day 2025</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Spread love, not screenshots! 😊</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedTemplate = null;
+        const partnerNameInput = document.getElementById('partnerName');
+        const previewBtn = document.getElementById('previewBtn');
+        const payBtn = document.getElementById('payBtn');
+        const templateCards = document.querySelectorAll('.template-card');
+        const resultSection = document.getElementById('resultSection');
+        const generatedLink = document.getElementById('generatedLink');
+        const copyBtn = document.getElementById('copyBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Template selection
+        templateCards.forEach(card => {
+            card.addEventListener('click', function() {
+                templateCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTemplate = this.dataset.template;
+                updateButtons();
+            });
+        });
+
+        // Input validation
+        partnerNameInput.addEventListener('input', updateButtons);
+
+        function updateButtons() {
+            const hasName = partnerNameInput.value.trim().length > 0;
+            const hasTemplate = selectedTemplate !== null;
+            
+            previewBtn.disabled = !(hasName && hasTemplate);
+            payBtn.disabled = !(hasName && hasTemplate);
+        }
+
+        // Preview button
+        previewBtn.addEventListener('click', function() {
+            if (!selectedTemplate) {
+                showError('Please select a template first!');
+                return;
+            }
+
+            // Use "PIGEON" for preview
+            const pigeonBase64 = btoa('JON DOE');
+            const previewUrl = `${selectedTemplate}?data=${pigeonBase64}`;
+            window.open(previewUrl, '_blank');
+        });
+
+        // Pay button
+        payBtn.addEventListener('click', function() {
+            const partnerName = partnerNameInput.value.trim();
+
+            if (!partnerName) {
+                showError('Please enter your partner\'s name!');
+                return;
+            }
+
+            if (!selectedTemplate) {
+                showError('Please select a template!');
+                return;
+            }
+
+            // God Mode for testing
+            if (partnerName.toUpperCase() === 'ADMIN') {
+                generateFinalLink(partnerName);
+                return;
+            }
+
+            // Razorpay Integration
+            const options = {
+                key: 'YOUR_RAZORPAY_KEY_ID', // Replace with your Razorpay Key ID
+                amount: 200, // Amount in paise (₹2 = 200 paise)
+                currency: 'INR',
+                name: 'Valentine\'s Special',
+                description: 'Interactive Valentine Experience',
+                image: 'https://cdn-icons-png.flaticon.com/512/2107/2107845.png',
+                handler: function(response) {
+                    // Payment successful
+                    generateFinalLink(partnerName);
+                },
+                prefill: {
+                    name: '',
+                    email: '',
+                    contact: ''
+                },
+                theme: {
+                    color: '#ff6b9d'
+                },
+                modal: {
+                    ondismiss: function() {
+                        showError('Payment cancelled. Please try again!');
+                    }
+                }
+            };
+
+            const razorpay = new Razorpay(options);
+            razorpay.open();
+        });
+
+        function generateFinalLink(name) {
+            const nameBase64 = btoa(name);
+            const finalUrl = `${window.location.origin}${window.location.pathname.replace('index.html', '')}${selectedTemplate}?data=${nameBase64}&verified=1`;
+            
+            generatedLink.textContent = finalUrl;
+            resultSection.classList.add('show');
+            errorMessage.classList.remove('show');
+
+            // Scroll to result
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Copy button
+        copyBtn.addEventListener('click', function() {
+            const link = generatedLink.textContent;
+            navigator.clipboard.writeText(link).then(function() {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✓ Copied!';
+                copyBtn.style.background = '#28a745';
+                
+                setTimeout(function() {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            }).catch(function(err) {
+                alert('Failed to copy. Please copy manually.');
+            });
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            setTimeout(function() {
+                errorMessage.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

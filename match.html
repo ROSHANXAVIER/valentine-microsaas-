@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Compatibility Scanner 💯</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            background: rgba(15, 12, 41, 0.9);
+            border: 2px solid cyan;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .system-header {
+            color: cyan;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            color: #ff6ec7;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 110, 199, 0.5);
+        }
+
+        .status-bar {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid cyan;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .scanner-container {
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .fingerprint-zone {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            border: 3px solid cyan;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: rgba(0, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .fingerprint-zone:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .fingerprint-zone.scanning {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+                border-color: cyan;
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(0, 255, 255, 1);
+                border-color: #ff6ec7;
+            }
+        }
+
+        .fingerprint-icon {
+            font-size: 8em;
+            opacity: 0.7;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, cyan, transparent);
+            top: 0;
+            display: none;
+            animation: scan 2s linear infinite;
+        }
+
+        .fingerprint-zone.scanning .scan-line {
+            display: block;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .instruction {
+            margin-top: 20px;
+            color: cyan;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+
+        .progress-container {
+            margin: 30px 0;
+            display: none;
+        }
+
+        .progress-container.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid cyan;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, cyan, #ff6ec7);
+            width: 0%;
+            transition: width 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            color: cyan;
+            font-size: 1.1em;
+        }
+
+        .result-screen {
+            display: none;
+        }
+
+        .result-screen.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .result-percentage {
+            font-size: 8em;
+            color: #ff6ec7;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(255, 110, 199, 0.8);
+            margin: 30px 0;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 110, 199, 0.8); }
+            50% { text-shadow: 0 0 50px rgba(255, 110, 199, 1); }
+        }
+
+        .result-message {
+            font-size: 1.5em;
+            color: cyan;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .perfect-match {
+            background: linear-gradient(90deg, cyan, #ff6ec7, cyan);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            font-weight: 900;
+            margin: 30px 0;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .hearts-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        #watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 5em;
+            font-weight: 900;
+            color: rgba(255, 0, 0, 0.15);
+            text-align: center;
+            pointer-events: none;
+            z-index: 999;
+            user-select: none;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .fingerprint-zone {
+                width: 200px;
+                height: 200px;
+            }
+
+            .fingerprint-icon {
+                font-size: 6em;
+            }
+
+            .result-percentage {
+                font-size: 5em;
+            }
+
+            .perfect-match {
+                font-size: 2em;
+            }
+
+            #watermark {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="watermark">
+        PREVIEW MODE<br>
+        💸 PAY TO UNLOCK 💸
+    </div>
+
+    <div class="grid-background"></div>
+    <div class="hearts-explosion" id="heartsExplosion"></div>
+
+    <div class="container">
+        <div class="system-header">◆ SYSTEM v2.14 ◆</div>
+        <h1>Love Compatibility Scanner</h1>
+        
+        <div id="scannerView">
+            <div class="status-bar">
+                Subject: <span id="partnerName" style="color: #ff6ec7;">Valentine</span><br>
+                Status: <span style="color: #00ff00;">Ready</span>
+            </div>
+
+            <div class="scanner-container">
+                <div class="fingerprint-zone" id="fingerprintZone">
+                    <div class="scan-line"></div>
+                    <div class="fingerprint-icon">👆</div>
+                </div>
+                <div class="instruction">PLACE FINGER ON SCANNER</div>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Analyzing biometric data...</div>
+            </div>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <div class="system-header">◆ ANALYSIS COMPLETE ◆</div>
+            <div class="result-percentage">100%</div>
+            <div class="perfect-match">PERFECT MATCH</div>
+            <div class="result-message">
+                Biometric analysis confirms:<br>
+                <span id="resultName" style="color: #ff6ec7;">Valentine</span> and you are cosmically aligned!
+            </div>
+            <div style="margin-top: 30px; font-size: 1.3em; color: cyan;">
+                ✨ The universe has spoken ✨<br>
+                💖 Happy Valentine's Day! 💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const dataParam = urlParams.get('data');
+        const verified = urlParams.get('verified');
+
+        // Decode partner name
+        let partnerName = 'Valentine';
+        if (dataParam) {
+            try {
+                partnerName = atob(dataParam);
+            } catch (e) {
+                partnerName = 'Valentine';
+            }
+        }
+
+        // Set partner name in DOM
+        document.getElementById('partnerName').textContent = partnerName;
+        document.getElementById('resultName').textContent = partnerName;
+
+        // Hide watermark if verified
+        if (verified === '1') {
+            document.getElementById('watermark').style.display = 'none';
+        }
+
+        // Scanner logic
+        const fingerprintZone = document.getElementById('fingerprintZone');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const scannerView = document.getElementById('scannerView');
+        const resultScreen = document.getElementById('resultScreen');
+
+        let isScanning = false;
+
+        fingerprintZone.addEventListener('click', startScan);
+
+        function startScan() {
+            if (isScanning) return;
+            
+            isScanning = true;
+            fingerprintZone.classList.add('scanning');
+            progressContainer.classList.add('show');
+
+            // Scanning phases
+            const phases = [
+                { percent: 15, text: 'Analyzing biometric data...', duration: 500 },
+                { percent: 35, text: 'Scanning fingerprint patterns...', duration: 500 },
+                { percent: 55, text: 'Processing heart rate variance...', duration: 500 },
+                { percent: 75, text: 'Calculating compatibility matrix...', duration: 500 },
+                { percent: 90, text: 'Cross-referencing cosmic alignments...', duration: 500 },
+                { percent: 100, text: 'Finalizing results...', duration: 500 }
+            ];
+
+            let currentPhase = 0;
+
+            function runPhase() {
+                if (currentPhase < phases.length) {
+                    const phase = phases[currentPhase];
+                    progressFill.style.width = phase.percent + '%';
+                    progressText.textContent = phase.text;
+                    
+                    currentPhase++;
+                    setTimeout(runPhase, phase.duration);
+                } else {
+                    // Show results
+                    setTimeout(showResults, 300);
+                }
+            }
+
+            runPhase();
+        }
+
+        function showResults() {
+            scannerView.style.display = 'none';
+            resultScreen.classList.add('show');
+            
+            // Create hearts explosion
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 50);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '-10px';
+            heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+            heart.textContent = ['💖', '💕', '💗', '💝', '❤️'][Math.floor(Math.random() * 5)];
+            heart.style.zIndex = '1001';
+            heart.style.pointerEvents = 'none';
+            
+            document.getElementById('heartsExplosion').appendChild(heart);
+            
+            const animationDuration = 3000 + Math.random() * 2000;
+            const drift = (Math.random() - 0.5) * 200;
+            
+            heart.animate([
+                { 
+                    transform: 'translateY(0) rotate(0deg)',
+                    opacity: 1
+                },
+                { 
+                    transform: `translateY(100vh) translateX(${drift}px) rotate(${Math.random() * 720}deg)`,
+                    opacity: 0
+                }
+            ], {
+                duration: animationDuration,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+            
+            setTimeout(() => {
+                heart.remove();
+            }, animationDuration);
+        }
+    </script>
+</body>
+</html>

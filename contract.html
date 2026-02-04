@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Relationship Contract 📜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5dc;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .parchment-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(139, 69, 19, 0.03) 0px, transparent 1px, transparent 2px, rgba(139, 69, 19, 0.03) 3px),
+                repeating-linear-gradient(90deg, rgba(139, 69, 19, 0.03) 0px, transparent 1px, transparent 2px, rgba(139, 69, 19, 0.03) 3px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 50px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            border: 3px solid #8b4513;
+            position: relative;
+            z-index: 1;
+        }
+
+        .seal-corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #dc143c, #8b0000);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .seal-top-right {
+            top: -20px;
+            right: -20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px double #8b4513;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #8b4513;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #dc143c;
+            font-style: italic;
+        }
+
+        .document-number {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .article-number {
+            font-weight: bold;
+            color: #dc143c;
+        }
+
+        .parties {
+            background: #fffef0;
+            padding: 20px;
+            border-left: 4px solid #dc143c;
+            margin: 20px 0;
+        }
+
+        .party-name {
+            color: #dc143c;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .terms-list {
+            margin-left: 30px;
+            line-height: 2;
+        }
+
+        .terms-list li {
+            margin-bottom: 10px;
+        }
+
+        .signature-section {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .signature-box {
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 2px solid #8b4513;
+            margin: 40px 20px 10px 20px;
+            position: relative;
+        }
+
+        .signature-text {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .stamp {
+            margin-top: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .official-stamp {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.3), rgba(139, 0, 0, 0.1));
+            border: 3px solid #dc143c;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-15deg);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .stamp-text {
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #dc143c;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .stamp-icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            padding-top: 20px;
+            border-top: 2px solid #8b4513;
+        }
+
+        #watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 5em;
+            font-weight: 900;
+            color: rgba(255, 0, 0, 0.15);
+            text-align: center;
+            pointer-events: none;
+            z-index: 999;
+            user-select: none;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .signature-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            #watermark {
+                font-size: 3em;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            #watermark {
+                display: none !important;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="watermark">
+        PREVIEW MODE<br>
+        💸 PAY TO UNLOCK 💸
+    </div>
+
+    <div class="parchment-texture"></div>
+
+    <div class="container">
+        <div class="seal-corner seal-top-right">💝</div>
+
+        <div class="header">
+            <h1>Official Relationship Contract</h1>
+            <div class="subtitle">A Legally Binding Agreement of Love</div>
+        </div>
+
+        <div class="document-number">
+            Document No: LOVE-2025-VAL<br>
+            Effective Date: Valentine's Day, 2025
+        </div>
+
+        <div class="section">
+            <div class="section-title">I. The Parties</div>
+            <div class="parties">
+                This binding agreement is entered into between:<br><br>
+                <strong>Party of the First Part:</strong> The Person Reading This Document<br>
+                <strong>Party of the Second Part:</strong> <span class="party-name" id="partnerName">Valentine</span>
+                <br><br>
+                Hereinafter collectively referred to as "The Lovebirds"
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">II. Purpose & Intent</div>
+            <div class="article">
+                <span class="article-number">Article 1:</span> This contract establishes a mutual agreement of affection, companionship, and the occasional sharing of desserts between the aforementioned parties.
+            </div>
+            <div class="article">
+                <span class="article-number">Article 2:</span> Both parties hereby acknowledge that <span class="party-name" id="partnerName2">Valentine</span> is absolutely amazing and deserves all the love in the world.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">III. Terms & Conditions</div>
+            <div class="article">
+                <span class="article-number">Article 3:</span> The undersigned parties agree to the following terms:
+            </div>
+            <ul class="terms-list">
+                <li>Unlimited hugs shall be provided upon request (or without request)</li>
+                <li>Bad days will be met with comfort, ice cream, and terrible jokes</li>
+                <li>Adventures, both big and small, shall be embarked upon together</li>
+                <li>Weird quirks and habits will be cherished, not merely tolerated</li>
+                <li>Inside jokes shall be created and referenced ad nauseam</li>
+                <li>Food sharing is mandatory (except for fries - those are sacred)</li>
+                <li>Morning grumpiness is forgiven with coffee or tea provision</li>
+                <li>Late-night conversations about nothing and everything are encouraged</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">IV. Special Provisions</div>
+            <div class="article">
+                <span class="article-number">Article 4:</span> <span class="party-name" id="partnerName3">Valentine</span> holds the exclusive right to be adorable at all times without explanation.
+            </div>
+            <div class="article">
+                <span class="article-number">Article 5:</span> Both parties agree that movie nights shall include snacks, blankets, and minimal arguing over what to watch (though passionate debates are permitted).
+            </div>
+            <div class="article">
+                <span class="article-number">Article 6:</span> In the event of an argument, the resolution shall involve: (a) Actually talking about feelings like adults, (b) Sincere apologies, and (c) Makeup snuggles.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">V. Duration & Renewal</div>
+            <div class="article">
+                <span class="article-number">Article 7:</span> This contract shall remain in effect indefinitely, with automatic renewal on every anniversary, birthday, and random Tuesday when one party thinks the other is particularly cute.
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-text">Party of the First Part</div>
+                <div style="margin-top: 10px; color: #dc143c; font-weight: bold;">❤️ You ❤️</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-text">Party of the Second Part</div>
+                <div style="margin-top: 10px; color: #dc143c; font-weight: bold;" id="partnerName4">❤️ Valentine ❤️</div>
+            </div>
+        </div>
+
+        <div class="stamp">
+            <div class="official-stamp">
+                <div class="stamp-icon">💖</div>
+                <div class="stamp-text">
+                    OFFICIALLY<br>
+                    IN LOVE<br>
+                    2025
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            This contract is sealed with love and legally binding in the Court of Hearts.<br>
+            Happy Valentine's Day! 💕
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const dataParam = urlParams.get('data');
+        const verified = urlParams.get('verified');
+
+        // Decode partner name
+        let partnerName = 'Valentine';
+        if (dataParam) {
+            try {
+                partnerName = atob(dataParam);
+            } catch (e) {
+                partnerName = 'Valentine';
+            }
+        }
+
+        // Set partner name in all instances
+        document.getElementById('partnerName').textContent = partnerName;
+        document.getElementById('partnerName2').textContent = partnerName;
+        document.getElementById('partnerName3').textContent = partnerName;
+        document.getElementById('partnerName4').textContent = '❤️ ' + partnerName + ' ❤️';
+
+        // Hide watermark if verified
+        if (verified === '1') {
+            document.getElementById('watermark').style.display = 'none';
+        }
+
+        // Add floating hearts animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '💕';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+            heart.style.opacity = '0.6';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '0';
+            
+            document.body.appendChild(heart);
+            
+            const duration = 5000 + Math.random() * 3000;
+            const drift = (Math.random() - 0.5) * 100;
+            
+            heart.animate([
+                { 
+                    transform: 'translateY(0) translateX(0) rotate(0deg)',
+                    opacity: 0.6
+                },
+                { 
+                    transform: `translateY(-100vh) translateX(${drift}px) rotate(${Math.random() * 360}deg)`,
+                    opacity: 0
+                }
+            ], {
+                duration: duration,
+                easing: 'ease-in-out'
+            });
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 2000);
+        
+        // Create initial hearts
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 400);
+        }
+    </script>
+</body>
+</html>
